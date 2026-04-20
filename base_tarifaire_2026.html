@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base Tarifaire 2026 — Qualification Immédiate</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#1a1a18;font-size:14px}
+  header{background:#1a1a18;color:#fff;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  header h1{font-size:18px;font-weight:500;letter-spacing:-0.01em}
+  header .sub{font-size:12px;color:#888;margin-top:2px}
+  .badge-header{background:#2e6e4e;color:#fff;padding:4px 12px;border-radius:100px;font-size:12px;font-weight:500}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;padding:1rem 1.5rem;background:#fff;border-bottom:1px solid #e0dfd6;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+  input[type=text]{flex:1;min-width:200px;padding:8px 12px;border:1px solid #d0cfc6;border-radius:8px;font-size:13px;background:#fafaf8;outline:none}
+  input[type=text]:focus{border-color:#888;background:#fff}
+  select{padding:8px 12px;border:1px solid #d0cfc6;border-radius:8px;font-size:13px;background:#fafaf8;color:#1a1a18;cursor:pointer;outline:none}
+  select:focus{border-color:#888}
+  .stats{display:flex;gap:6px;align-items:center;margin-left:auto;font-size:12px;color:#666}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;padding:0.75rem 1.5rem;background:#fafaf8;border-bottom:1px solid #e0dfd6;font-size:12px;color:#555}
+  .leg{display:flex;align-items:center;gap:5px}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .d-green{background:#1D9E75}.d-amber{background:#BA7517}.d-red{background:#E24B4A}
+  .container{padding:1rem 1.5rem}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+  thead th{text-align:left;padding:10px 12px;font-weight:500;font-size:11px;color:#888;background:#fafaf8;border-bottom:1px solid #e8e7e0;letter-spacing:0.04em;text-transform:uppercase;white-space:nowrap}
+  tbody tr.main-row{border-bottom:1px solid #f0efe8;cursor:pointer;transition:background 0.1s}
+  tbody tr.main-row:hover{background:#f5f4f0}
+  tbody tr.main-row.open{background:#eef8f3}
+  td{padding:10px 12px;vertical-align:middle}
+  .dest-name{font-weight:600;font-size:14px;color:#1a1a18}
+  .dest-zone{font-size:11px;color:#888;margin-top:2px}
+  .plancher{font-size:16px;font-weight:700;color:#1a1a18}
+  .plancher-label{font-size:11px;color:#888;margin-top:1px}
+  .badge{display:inline-block;padding:3px 9px;border-radius:100px;font-size:11px;font-weight:600;white-space:nowrap;margin-top:4px}
+  .b-ok{background:#e1f5ee;color:#0a5c3e}
+  .b-med{background:#fef3dc;color:#7a4a08}
+  .b-high{background:#fdeaea;color:#8b1f1f}
+  .alerte{color:#c0392b;font-weight:600;font-size:13px;white-space:nowrap}
+  .alerte-sub{font-size:11px;color:#888;margin-top:1px}
+  .tag{display:inline-block;background:#f0efe8;border:1px solid #e0dfd6;border-radius:6px;padding:2px 7px;font-size:11px;color:#555;margin:2px 2px 0 0;white-space:nowrap}
+  .pivot{font-size:13px;color:#1a5c9e;font-weight:500}
+  .chevron{display:inline-block;transition:transform 0.2s;font-size:12px;color:#aaa;margin-left:6px}
+  .chevron.open{transform:rotate(90deg)}
+  tr.detail-row{display:none}
+  tr.detail-row.visible{display:table-row}
+  .detail-cell{padding:0!important;background:#f0f9f4;border-bottom:2px solid #1D9E75}
+  .detail-inner{padding:16px 20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+  .detail-block{}
+  .detail-label{font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px}
+  .detail-value{font-size:13px;color:#1a1a18;line-height:1.6}
+  .alerte-box{background:#fff5f5;border:1px solid #f5c6c6;border-radius:8px;padding:10px 14px;margin-top:8px}
+  .alerte-box strong{color:#c0392b;font-size:13px}
+  .alerte-box p{color:#8b1f1f;font-size:12px;margin-top:3px}
+  .no-result{text-align:center;padding:3rem;color:#888;font-size:14px;background:#fff;border-radius:10px}
+  footer{text-align:center;padding:1.5rem;font-size:11px;color:#aaa}
+  @media(max-width:768px){
+    .detail-inner{grid-template-columns:1fr}
+    .hide-mob{display:none}
+    .container{padding:0.75rem}
+    header{padding:1rem}
+  }
+  @media print{
+    .toolbar,.legend{position:static}
+    body{background:#fff}
+    tr.detail-row.visible{display:table-row!important}
+    .detail-cell{background:#f9f9f9!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Base Tarifaire 2026 — Qualification Immédiate</h1>
+    <div class="sub">Vol A/R Europe + 7 nuits • Budget plancher par personne • Usage interne agents</div>
+  </div>
+  <span class="badge-header">35 destinations</span>
+</header>
+
+<div class="toolbar">
+  <input type="text" id="search" placeholder="Rechercher une destination..." oninput="filterTable()">
+  <select id="filterZone" onchange="filterTable()">
+    <option value="">Toutes les zones</option>
+    <option>Afrique</option>
+    <option>Amériques</option>
+    <option>Asie-Pacifique</option>
+    <option>Europe</option>
+    <option>Moyen-Orient</option>
+    <option>Océan Indien</option>
+    <option>Outre-Mer</option>
+  </select>
+  <select id="filterBudget" onchange="filterTable()">
+    <option value="">Tous budgets</option>
+    <option value="ok">Accessible (&lt; 1 500€)</option>
+    <option value="med">Modéré (1 500–2 500€)</option>
+    <option value="high">Premium (&gt; 2 500€)</option>
+  </select>
+  <div class="stats"><span id="countDisplay">35 résultats</span></div>
+</div>
+
+<div class="legend">
+  <span class="leg"><span class="dot d-green"></span> Accessible (&lt; 1 500€/pers)</span>
+  <span class="leg"><span class="dot d-amber"></span> Modéré (1 500–2 500€/pers)</span>
+  <span class="leg"><span class="dot d-red"></span> Premium (&gt; 2 500€/pers)</span>
+  <span style="margin-left:auto;font-style:italic">Cliquer sur une ligne pour le détail complet</span>
+</div>
+
+<div class="container">
+  <table>
+    <thead>
+      <tr>
+        <th>Destination</th>
+        <th>Budget plancher</th>
+        <th>Alerte low-cost</th>
+        <th class="hide-mob">Facteurs de hausse</th>
+        <th class="hide-mob">Pivot conseillé</th>
+      </tr>
+    </thead>
+    <tbody id="tbl"></tbody>
+  </table>
+  <div id="noRes" class="no-result" style="display:none">Aucune destination ne correspond à votre recherche.</div>
+</div>
+
+<footer>Base tarifaire indicative 2026 — Usage interne uniquement — Mise à jour recommandée chaque trimestre</footer>
+
+<script>
+const data=[
+  {dest:"Afrique du Sud",zone:"Afrique",plancher:1800,alerte:1400,badge:"med",saison:["Été austral (déc-fév)","Noël +20%"],pension:"Lodges game reserve (+400€/nuit)",pivot:"Tanzanie budget ou Kenya",detail:"Vol Paris-Johannesburg 600-800€ A/R. 7 nuits entre Johannesburg, Cape Town et safari Kruger. Hébergement guesthouse 80-120€/nuit. Haute saison de faune : mai-sept. Circuit safari : +500€/pers en supplément.",conseil:"Refuser tout budget inférieur à 1 400€. Un safari en dessous de ce seuil = hébergement et transport dégradés."},
+  {dest:"Arabie Saoudite",zone:"Moyen-Orient",plancher:1500,alerte:1100,badge:"med",saison:["Ramadan (dates variables)","Hajj +50%"],pension:"Hôtels 4-5* uniquement (pas d'AI classique)",pivot:"Émirats Arabes Unis",detail:"Vol Paris-Riyad/Jeddah 400-600€. Visas e-touriste disponibles. Hébergement hôtels haut de gamme 100-200€/nuit. Expériences AlUla, Diriyah, Riyad. Attention : alcool interdit, dress code strict.",conseil:"Alerter si budget < 1 100€. Vérifier dates Ramadan — demande et prix augmentent fortement pendant et après."},
+  {dest:"Argentine",zone:"Amériques",plancher:1900,alerte:1500,badge:"med",saison:["Patagonie été austral nov-mars","Noël +25%"],pension:"Estancias haut de gamme disponibles",pivot:"Mexique ou Colombie",detail:"Vol Paris-Buenos Aires 800-1000€. 7 nuits : Buenos Aires + Patagonie ou Iguazu. Hébergement 50-120€/nuit. Taux de change favorable aux Européens en 2026. Circuit Patagonie implique surcoût important.",conseil:"Refuser si < 1 500€. Distance + coût vol élevé rend tout séjour de qualité difficile sous ce seuil."},
+  {dest:"Australie",zone:"Asie-Pacifique",plancher:2800,alerte:2200,badge:"high",saison:["Été austral déc-fév +30%","Noël +30%"],pension:"Hébergement très coûteux — peu d'AI",pivot:"Nouvelle-Zélande ou Bali",detail:"Vol Paris-Sydney 1 100-1 400€ A/R. Hébergement Sydney/Melbourne 120-200€/nuit. Location véhicule recommandée. 7 nuits très insuffisants pour couvrir le pays — idéalement 2 semaines. Budget plancher très contraint.",conseil:"Refuser fermement si < 2 200€. Destination parmi les plus chères au monde. Suggérer Bali ou Nouvelle-Zélande si budget limité."},
+  {dest:"Cambodge / Vietnam",zone:"Asie-Pacifique",plancher:1400,alerte:1000,badge:"ok",saison:["Noël/Nouvel An +15%","Têt fév-mars +10%"],pension:"Hôtels boutique abordables — peu d'AI",pivot:"Thaïlande",detail:"Vol Paris-Hanoi/Phnom Penh 600-750€. Hébergement 20-50€/nuit. Nourriture locale très économique. Surcoût si circuit multi-villes (transferts internes). Meilleure saison : octobre-avril.",conseil:"Destination accessible. Alerter si < 1 000€ — vol seul dépasse souvent 600€."},
+  {dest:"Canada",zone:"Amériques",plancher:1700,alerte:1300,badge:"med",saison:["Été juil-août +20%","Noël/Laponie canadienne +25%"],pension:"Hébergement variable 80-150€/nuit",pivot:"États-Unis (villes côtières)",detail:"Vol Paris-Toronto/Montréal 500-700€. Hébergement 80-150€/nuit selon ville. Québec plus abordable. Rocky Mountains : +400-600€ de surcoût. Hiver : forfaits ski disponibles. Location véhicule conseillée hors grandes villes.",conseil:"Alerter si < 1 300€. Québec en hiver = option plus économique. Rocky Mountains nécessitent 2 200€ minimum."},
+  {dest:"Corée du Sud",zone:"Asie-Pacifique",plancher:1700,alerte:1300,badge:"med",saison:["Cerisiers avr +15%","Fêtes coréennes variables"],pension:"Hanok stays et hôtels 3*",pivot:"Japon ou Vietnam",detail:"Vol Paris-Seoul 650-850€. Hébergement 50-100€/nuit. Seoul très bien desservie par les transports. Expériences culturelles riches. Nourriture abordable. K-pass transport recommandé.",conseil:"Alerter si < 1 300€. Destination montante en 2026 — fort engouement post-hallyu, vigilance sur disponibilités."},
+  {dest:"Disney (Paris)",zone:"Europe",plancher:900,alerte:600,badge:"ok",saison:["Vacances scolaires +40%","Noël/été +50%"],pension:"Hôtels Disney 150-350€/nuit — formules parc+hôtel",pivot:"Futuroscope ou PortAventura",detail:"Sans vol (Paris). Billet parc 110-150€/j/pers. Hôtel Disney 150-350€/nuit. Formules séjour 2 nuits + 2 jours parcs à partir de 600-900€/pers. Haute saison : tarifs multipliés par 2. Réserver 6 mois à l'avance minimum.",conseil:"Alerter si < 600€. En vacances scolaires, le budget minimum est plutôt 1 200€ pour une famille de 4."},
+  {dest:"Écosse",zone:"Europe",plancher:900,alerte:650,badge:"ok",saison:["Été juil-août +25%","Hogmanay 31 déc +20%"],pension:"B&B et châteaux 60-100€/nuit",pivot:"Irlande ou Pays de Galles",detail:"Vol Paris-Édimbourg 100-250€ A/R. Hébergement B&B 60-100€/nuit. Location voiture indispensable pour les Highlands (~250€/semaine). Whisky, Loch Ness, Île de Skye. Météo imprévisible. Passeport UE suffisant post-Brexit.",conseil:"Destination accessible. Alerter si < 650€. Location voiture indispensable hors Édimbourg — prévoir 250-300€ en plus."},
+  {dest:"Égypte",zone:"Afrique",plancher:1100,alerte:800,badge:"ok",saison:["Noël/Hiver +20%","Ramadan -10% (hors Caire)"],pension:"AI Mer Rouge 60-100€/nuit — Croisière Nil disponible",pivot:"Maroc ou Tunisie",detail:"Vol Paris-Le Caire/Charm/Hurghada 350-500€. AI Mer Rouge dès 50-70€/nuit. 7 nuits pyramides + croisière Nil possible ~1 300€ tout compris. Haute saison hiver (oct-avril). Destination très populaire familles.",conseil:"Ne pas accepter en dessous de 800€ — qualité hébergement insuffisante. Croisière Nil demande 1 400€ minimum."},
+  {dest:"Émirats Arabes Unis",zone:"Moyen-Orient",plancher:1500,alerte:1100,badge:"med",saison:["Grands Prix/Expo +30%","Noël +35%"],pension:"BB courant — AI limité sur 4-5*",pivot:"Arabie Saoudite ou Qatar",detail:"Vol Paris-Dubai/Abu Dhabi 400-600€. Hébergement 80-200€/nuit. Burj Khalifa, Dubai Mall, désert. Abu Dhabi : Louvre, Grande Mosquée. Attention grands événements sportifs qui font exploser les prix.",conseil:"Alerter si < 1 100€. Vérifier agenda événements sportifs (F1, tennis...) — prix peuvent doubler sur ces périodes."},
+  {dest:"États-Unis (New York)",zone:"Amériques",plancher:1700,alerte:1300,badge:"med",saison:["Noël +40%","Thanksgiving +30%","Été +20%"],pension:"Hôtels Manhattan 150-300€/nuit minimum",pivot:"Canada (Montréal) ou Mexique",detail:"Vol Paris-NYC 450-700€ A/R. Hôtel Manhattan 150-300€/nuit minimum. Budget repas/activités : 100-150€/j. Autres villes US moins chères (Chicago, La Nouvelle-Orléans). Surcoût Noël massif.",conseil:"Alerter systématiquement si < 1 300€ ou si client demande Noël à New York avec moins de 2 500€."},
+  {dest:"Finlande / Laponie / Norvège",zone:"Europe",plancher:1800,alerte:1400,badge:"med",saison:["Aurores nov-mars +30%","Noël/Nouvel An +50%"],pension:"Cabanes igloo 200-400€/nuit — Tented lodges",pivot:"Islande ou Suède",detail:"Vol Paris-Helsinki/Tromsø/Rovaniemi 200-450€. Cabanes aurores boréales 200-400€/nuit. Safaris rennes, motoneiges en supplément. Noël Père Noël très demandé — réserver 12 mois à l'avance. Équipement froid spécifique conseillé.",conseil:"Alerter si < 1 400€. Noël Laponie = réserver 10-12 mois à l'avance. Cabane igloo + transferts = minimum 2 000€."},
+  {dest:"Guadeloupe / Martinique",zone:"Outre-Mer",plancher:1200,alerte:900,badge:"ok",saison:["Noël/Carnaval fév +35%","Été juil-août +20%"],pension:"Gîtes et hôtels 3* — quelques AI",pivot:"République Dominicaine ou Cuba",detail:"Vol Paris-Pointe-à-Pitre/Fort-de-France 450-700€. Hébergement 70-120€/nuit. Pas de visa (DOM français). Nourriture et activités abordables. Cyclones possibles juin-novembre.",conseil:"Alerter si < 900€. Éviter de vendre juin-novembre sans mentionner risque cyclonique."},
+  {dest:"Île de la Réunion",zone:"Océan Indien",plancher:1400,alerte:1000,badge:"ok",saison:["Été austral déc-mars +25%","Noël +30%"],pension:"Îlets et gîtes — peu d'AI",pivot:"Île Maurice ou Madagascar",detail:"Vol Paris-La Réunion 550-750€ (Air Austral/Air France). Hébergement 60-100€/nuit. DOM français, pas de visa. Randonnées Piton de la Fournaise, cirques. Cyclones possibles déc-mars. Basse saison idéale : mai-novembre.",conseil:"Alerter si < 1 000€. Vol long-courrier malgré statut DOM — souvent plus cher qu'attendu par le client."},
+  {dest:"Île Maurice",zone:"Océan Indien",plancher:1600,alerte:1200,badge:"med",saison:["Noël/Été +35%","Hiver austral juil +20%"],pension:"3* BB 80-120€/nuit — 4* AI dès 2 100€/pers",pivot:"Réunion ou Seychelles budget",detail:"Vol Paris-Mauritius 600-800€. Hôtel 3* BB 80-120€/nuit. AI 4* 130-200€/nuit. Grande Baie, Black River Gorges. Packages charter souvent plus compétitifs que vol sec + hôtel.",conseil:"Alerter si < 1 200€. Proposer packages charter consolidateurs pour 1 600-2 100€ tout compris."},
+  {dest:"Indonésie / Bali",zone:"Asie-Pacifique",plancher:1500,alerte:1100,badge:"med",saison:["Juil-Août +20%","Noël +25%"],pension:"Villas avec piscine privée 60-120€/nuit",pivot:"Thaïlande ou Vietnam",detail:"Vol Paris-Denpasar 650-850€ (escale souvent). Hébergement 40-120€/nuit. Ubud, Seminyak, Lombok. Scooter/chauffeur conseillés. Saison sèche avril-octobre optimale. Frais d'entrée touristique Bali en vigueur 2026.",conseil:"Alerter si < 1 100€. Mentionner frais d'entrée Bali. Vol avec escale = durée 18-22h — informer le client."},
+  {dest:"Italie",zone:"Europe",plancher:700,alerte:500,badge:"ok",saison:["Été juil-août +30%","Noël Rome/Venise +25%"],pension:"Hôtels 3* B&B 70-120€/nuit — quelques AI",pivot:"Espagne ou Portugal",detail:"Vol Paris-Rome/Milan/Naples 80-200€. Hébergement 70-120€/nuit. Transports ferroviaires excellents. Musées 15-25€/entrée. Taxe séjour Venise. Éviter Venise/Côte Amalfitaine en août — sur-tourisme et prix x2.",conseil:"Destination la plus accessible. Alerter si < 500€ uniquement. Recommander basse saison pour Venise et Rome."},
+  {dest:"Japon",zone:"Asie-Pacifique",plancher:2200,alerte:1700,badge:"high",saison:["Sakura mars-avr +25%","Momiji nov +20%","Noël +15%"],pension:"Business hotel 60-100€/nuit — Ryokan 120-200€/nuit",pivot:"Corée du Sud ou Taiwan",detail:"Vol Paris-Tokyo 700-950€. JR Pass 7 jours ~400€. Hébergement capsule/business hotel 60-100€/nuit ou Ryokan 120-200€/nuit. Nourriture abordable ~30€/j. Circuit Tokyo-Kyoto-Osaka classique. Foule intense pendant sakura.",conseil:"Refuser si < 1 700€. JR Pass seul coûte ~400€. Vols de plus en plus coûteux en 2026."},
+  {dest:"Maldives (Guesthouse)",zone:"Océan Indien",plancher:1800,alerte:1400,badge:"med",saison:["Noël/Nouvel An +50%","Juil-Août +30%"],pension:"Guesthouse île locale 70-100€/nuit",pivot:"Sri Lanka ou Seychelles",detail:"Vol Paris-Malé 650-850€ (escale). Guesthouse île locale 70-100€/nuit. Transfert bateau local 20-40€/trajet. Snorkeling, plongée accessibles. Attention : guesthouses sur îles habitées — restrictions alcool/bikini hors resort.",conseil:"Alerter si < 1 400€. Bien distinguer guesthouse (île habitée) vs resort (île privée) — expérience très différente."},
+  {dest:"Maldives (Resort)",zone:"Océan Indien",plancher:2500,alerte:2000,badge:"high",saison:["Noël +60%","Juil-Août +35%"],pension:"Bungalow sur pilotis 300-800€/nuit",pivot:"Île Maurice ou Seychelles",detail:"Vol Paris-Malé 650-850€. Transfer speedboat/hydravion 80-300€/pers. Resort 4* demi-pension 250-400€/nuit, 5* 400-800€/nuit. Noël Maldives = destination la plus chère au monde. Lune de miel privilégiée.",conseil:"Refuser fermement si < 2 000€. Noël Maldives Resort : budget minimum 4 000€/pers. Orienter vers Guesthouse si budget serré."},
+  {dest:"Mexique",zone:"Amériques",plancher:1400,alerte:1000,badge:"ok",saison:["Noël/Jour de l'An +40%","Pâques +25%"],pension:"AI Cancun/Riviera Maya 80-130€/nuit 4*",pivot:"République Dominicaine ou Cuba",detail:"Vol Paris-Cancun 550-750€. AI 4* 80-130€/nuit. Chichen Itza, cenotes, Tulum accessibles. Attention sargasses côte Est avril-octobre. Côte Pacifique (Puerto Vallarta) moins affectée. Sécurité variable selon zones.",conseil:"Alerter si < 1 000€. Mentionner sargasses sur côte Caraïbe. Sécurité : éviter zones rouge MAE."},
+  {dest:"Polynésie Française",zone:"Asie-Pacifique",plancher:3200,alerte:2500,badge:"high",saison:["Heiva juil +20%","Noël +40%"],pension:"Pension complète bungalow sur pilotis 400-800€/nuit",pivot:"Nouvelle-Calédonie ou Fiji",detail:"Vol Paris-Papeete 1 200-1 500€ A/R (Air Tahiti Nui, Air France). Bora Bora : surcoût vol inter-îles +250€. Hébergement bungalow sur pilotis 400-800€/nuit. Prix élevés sur place pour tout. Destination lune de miel par excellence.",conseil:"Refuser si < 2 500€. Vol seul représente 1 200-1 500€. Budget 3 200€ = 7 nuits sans bungalow sur pilotis. Prévoir 4 000€+ pour une vraie expérience."},
+  {dest:"Pérou",zone:"Amériques",plancher:1800,alerte:1400,badge:"med",saison:["Machu Picchu juil-août +20%","Noël +15%"],pension:"Hôtels 3* 50-80€/nuit — Train Machu Picchu en supplément",pivot:"Colombie ou Équateur",detail:"Vol Paris-Lima 700-900€. Hébergement 50-90€/nuit. Train Machu Picchu 90-200€ A/R. Altitude Lima → Cusco : acclimatation nécessaire (1-2 jours). Circuits organisés 7j ~900-1 200€ en supplément. Saison sèche mai-oct recommandée.",conseil:"Alerter si < 1 400€. Informer impérativement sur l'altitude — risque de mal aigu des montagnes."},
+  {dest:"République Dominicaine",zone:"Amériques",plancher:1400,alerte:1000,badge:"ok",saison:["Noël/Nouvel An +35%","Fév-Mars +20%"],pension:"AI hôtels 4* 60-100€/nuit",pivot:"Mexique ou Cuba",detail:"Vol Paris-Punta Cana/Saint-Domingue 500-700€. AI 4* 60-100€/nuit. Punta Cana, Samaná, Las Terrenas. Très bonne qualité/prix AI. Cyclones possibles juin-novembre. Idéal famille budget maîtrisé. Excursions depuis l'hôtel.",conseil:"Une des meilleures destinations rapport qualité/prix pour l'AI. Alerter si < 1 000€. Mentionner cyclones juil-nov."},
+  {dest:"Rwanda",zone:"Afrique",plancher:3500,alerte:2800,badge:"high",saison:["Saison sèche juin-sept +20%","Noël +15%"],pension:"Lodges gorilles 200-500€/nuit",pivot:"Ouganda ou Kenya",detail:"Vol Paris-Kigali 700-900€. Permis trekking gorilles : 1 500 USD/pers (quota strict, réserver 12 mois à l'avance). Logement lodge 200-500€/nuit. Visa e-Rwanda disponible. Kigali : ville très sûre et propre.",conseil:"REFUSER si < 2 800€. Le permis gorilles seul coûte ~1 500 USD. Budget le plus élevé de la sélection. Insister sur la réservation du permis très à l'avance."},
+  {dest:"Seychelles",zone:"Océan Indien",plancher:2200,alerte:1700,badge:"high",saison:["Noël +45%","Juil-Août +25%"],pension:"Hôtel 3* BB 150-250€/nuit — quelques AI",pivot:"Île Maurice ou Maldives Guesthouse",detail:"Vol Paris-Mahé 700-900€. Hébergement 150-250€/nuit minimum (hôtel 3*). Ferries Mahé-Praslin-La Digue. Vallée de Mai, tortues géantes, plages de Beau Vallon. Restaurants et vie quotidienne très coûteux.",conseil:"Alerter fermement si < 1 700€. Hébergement Seychelles parmi les plus chers de l'Océan Indien. Proposer Île Maurice comme alternative."},
+  {dest:"Sri Lanka",zone:"Asie-Pacifique",plancher:1400,alerte:1000,badge:"ok",saison:["Côte Ouest déc-mars +15%","Noël +20%"],pension:"Guesthouses 40-80€/nuit — quelques resorts",pivot:"Inde ou Vietnam",detail:"Vol Paris-Colombo 600-750€. Hébergement 40-80€/nuit. Train Kandy très pittoresque. Temples, éléphants, safari Yala. Circuit île en bus/train abordable. Visa ETA en ligne (~35 USD). Meilleure saison côte ouest : déc-mars.",conseil:"Alerter si < 1 000€. Destination idéale pour les clients découverte Asie avec budget modéré."},
+  {dest:"Tanzanie / Zanzibar / Kenya / Namibie",zone:"Afrique",plancher:2000,alerte:1500,badge:"med",saison:["Grande migration juil-oct +35%","Noël +25%"],pension:"Tented camps safari 200-400€/nuit",pivot:"Afrique du Sud ou Rwanda",detail:"Vol Paris-Nairobi/Dar Es Salaam/Windhoek 700-950€. Tented camps et lodges 150-400€/nuit. Zanzibar : plages + Stone Town, plus abordable que safari continental. Grande migration Serengeti/Masai Mara : expérience unique. Namibie : autotour 4x4 conseillé.",conseil:"Alerter si < 1 500€. Grande migration = prix x2. Zanzibar seul (sans safari) faisable à partir de 1 500€."},
+  {dest:"Thaïlande",zone:"Asie-Pacifique",plancher:1300,alerte:950,badge:"ok",saison:["Noël/Songkran avr +20%","Hiver européen +15%"],pension:"Hôtels 3* 40-80€/nuit — quelques resorts AI",pivot:"Vietnam ou Cambodge",detail:"Vol Paris-Bangkok 550-700€ (vols plus chers en 2026 — alerter le client). Hébergement 40-80€/nuit. Nourriture locale excellente et bon marché. Bangkok, Chiang Mai, Phuket, Koh Samui. Saison sèche : novembre-avril. Vols intérieurs 30-60€.",conseil:"Alerter si < 950€. ATTENTION : vols Europe-Thaïlande en hausse notable en 2026. Informer systématiquement le client."},
+  {dest:"Tour du Monde",zone:"Amériques",plancher:6000,alerte:5000,badge:"high",saison:["Flexible selon étapes","Variable selon saisons croisées"],pension:"Variable selon étapes et hébergements choisis",pivot:"Circuit 2-3 continents ou croisière tour du monde",detail:"Vol Tour du Monde oneworld/Star Alliance dès 3 000-4 000€ avec conditions strictes (sens unique, étapes figées). Hébergement 7-14 nuits par étape. Budget plancher pour 3-4 étapes. Durée minimum conseillée : 3-4 semaines.",conseil:"Refuser si < 5 000€. Vol seul = 3 000-4 000€. Proposer croisière tour du monde comme alternative packagée."}
+];
+
+const badgeClass={ok:"b-ok",med:"b-med",high:"b-high"};
+const budgeLabel={ok:"Accessible",med:"Modéré",high:"Premium"};
+
+let openIdx=-1;
+
+function fmt(n){return n.toLocaleString('fr-FR')+'€';}
+
+function buildTable(arr){
+  const tbl=document.getElementById('tbl');
+  const noRes=document.getElementById('noRes');
+  document.getElementById('countDisplay').textContent=arr.length+' résultat'+(arr.length>1?'s':'');
+  if(!arr.length){tbl.innerHTML='';noRes.style.display='block';return;}
+  noRes.style.display='none';
+  tbl.innerHTML=arr.map((d,i)=>`
+<tr class="main-row" id="row-${i}" onclick="toggle(${i})">
+  <td>
+    <div class="dest-name">${d.dest} <span class="chevron" id="chev-${i}">▶</span></div>
+    <div class="dest-zone">${d.zone}</div>
+  </td>
+  <td>
+    <div class="plancher">${fmt(d.plancher)}</div>
+    <div class="plancher-label">par personne</div>
+    <span class="badge ${badgeClass[d.badge]}">${budgeLabel[d.badge]}</span>
+  </td>
+  <td>
+    <div class="alerte">En dessous de ${fmt(d.alerte)}</div>
+    <div class="alerte-sub">→ Alerter ou refuser</div>
+  </td>
+  <td class="hide-mob">${d.saison.map(s=>`<span class="tag">${s}</span>`).join('')}</td>
+  <td class="hide-mob" style="color:#1a5c9e;font-weight:500;font-size:13px">${d.pivot}</td>
+</tr>
+<tr class="detail-row" id="detail-${i}">
+  <td class="detail-cell" colspan="5">
+    <div class="detail-inner">
+      <div class="detail-block">
+        <div class="detail-label">Détail composition du budget</div>
+        <div class="detail-value">${d.detail}</div>
+      </div>
+      <div class="detail-block">
+        <div class="detail-label">Type de pension disponible</div>
+        <div class="detail-value">${d.pension}</div>
+        <div style="margin-top:12px">
+          <div class="detail-label">Pivot si budget insuffisant</div>
+          <div class="detail-value" style="color:#1a5c9e;font-weight:600">${d.pivot}</div>
+        </div>
+      </div>
+      <div class="detail-block">
+        <div class="alerte-box">
+          <strong>⚠ Conseil Agent</strong>
+          <p>${d.conseil}</p>
+        </div>
+      </div>
+    </div>
+  </td>
+</tr>`).join('');
+}
+
+function toggle(i){
+  const det=document.getElementById('detail-'+i);
+  const row=document.getElementById('row-'+i);
+  const chev=document.getElementById('chev-'+i);
+  if(openIdx===i){
+    det.classList.remove('visible');row.classList.remove('open');chev.classList.remove('open');openIdx=-1;return;
+  }
+  if(openIdx>=0){
+    const prev=document.getElementById('detail-'+openIdx);
+    const prevRow=document.getElementById('row-'+openIdx);
+    const prevChev=document.getElementById('chev-'+openIdx);
+    if(prev){prev.classList.remove('visible');}
+    if(prevRow){prevRow.classList.remove('open');}
+    if(prevChev){prevChev.classList.remove('open');}
+  }
+  det.classList.add('visible');row.classList.add('open');chev.classList.add('open');openIdx=i;
+  row.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function filterTable(){
+  const q=document.getElementById('search').value.toLowerCase().trim();
+  const z=document.getElementById('filterZone').value;
+  const b=document.getElementById('filterBudget').value;
+  openIdx=-1;
+  const filtered=data.filter(d=>{
+    if(q&&!d.dest.toLowerCase().includes(q)&&!d.zone.toLowerCase().includes(q)&&!d.pivot.toLowerCase().includes(q))return false;
+    if(z&&d.zone!==z)return false;
+    if(b&&d.badge!==b)return false;
+    return true;
+  });
+  buildTable(filtered);
+}
+
+buildTable(data);
+</script>
+</body>
+</html>
